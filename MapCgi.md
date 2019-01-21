@@ -8,6 +8,7 @@ So should the MapCgi be the object that hold the record of what is seen? So cert
 - suburb name
 - number of walking or resting corpses
 - barricade dictionary and level
+- the character's position
 
 basically replace the read() function as I split parsing into character info and place info, update() was for the character and read() was for the building.
 ---
