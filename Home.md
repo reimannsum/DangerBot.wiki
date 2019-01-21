@@ -5,9 +5,9 @@ Welcome to the DangerBot wiki!
 Crontab
 
 ```
-*/15 * * * * getIP.sh >/dev/null 2>&1
-0 17 1,16,31 * * python3 -m dangerbot clean >/dev/null 2>&1
-0 18 1,6,11,16,21,26 * * python3 -m dangerbot cleanMPM >/dev/null 2>&1
+*/15 * * * * python3 getIP.py >/dev/null 2>&1
+0 17 1,16,31 * * pipenv run python3 -m dangerbot clean >/dev/null 2>&1
+0 18 1,6,11,16,21,26 * * pipenv run python3 -m dangerbot cleanMPM >/dev/null 2>&1
 30 7,19 * * * pipenv run python3 -m dangerbot scout >/dev/null 2>&1
 0 20 * * * pipenv run python3 -m dangerbot report >/dev/null 2>&1
 0 21 * * 3 archive.sh >/dev/null 2>&1
@@ -24,10 +24,10 @@ getIP.py
 from requests import get
 ip = get('https://api.ipify.org').text.
 file = open('myIP','r')
-curentIP = file.readline().strip()
+lastIP = file.readline().strip()
 file.close()
-if( not currentIP.equals(ip))
-	# do email new IP
+if lastIP is not ip:
+	# do email new IP  https://realpython.com/python-send-email/
 	file.open('myIP','w')
 	file.write(ip)
 	file.close()
