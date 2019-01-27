@@ -10,7 +10,7 @@ Crontab
 0 18 1,6,11,16,21,26 * * pipenv run python3 -m dangerbot cleanMPM >/dev/null 2>&1
 30 7,19 * * * pipenv run python3 -m dangerbot scout >/dev/null 2>&1
 0 20 * * * pipenv run python3 -m dangerbot report >/dev/null 2>&1
-0 21 * * 3 archive.sh >/dev/null 2>&1
+0 21 * * 3 archive.sh "/home/pi/">/dev/null 2>&1
 
 # 5pm every 15 days scan dangerReport pages for out of date info and mark it as "unknown"
 # 6pm every 5 days check the MPM pages
@@ -36,6 +36,7 @@ if lastIP is not ip:
 archive.sh
 ```
 $bin/bash
+???SCRIPTDIR=$(dirname "$0")???
 zip logs/archive/weekly-$(date +"%m-%d-%y").zip logs/* -x logs/archive/
 rm logs/*.txt
 ```
